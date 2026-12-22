@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src 'self' blob:; img-src 'self' data:; script-src 'self'; style-src 'self'; form-action 'none'; object-src 'none'; base-uri 'none'; connect-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>把确认的事实写进交付结果</title>
+<meta name="description" content="用四组双语规则指导助手回答问题、写客户文案、汇报进度和修复代码。拿一份真实任务作输入，核对正文、文件名和验收结果是否一致。">
+<link rel="stylesheet" href="styles.css">
+<script src="course.js" defer></script>
+<script src="entries.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#story"><span lang="zh-CN" class="zh">跳到正文</span><span lang="en" class="en">Skip to content</span></a>
+<header class="mast"><nav class="shell">
+<a class="brand" href="#top"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" aria-hidden="true"><path d="M4 5h26v18H18l-8 6v-6H4Z" stroke="currentColor" stroke-width="2.25" stroke-linejoin="round"/><path d="m10 14 5 4 8-9" stroke="var(--accent)" stroke-width="3"/></svg><span>No Negative Echo</span></a>
+<div class="links"><a href="#desk"><span lang="zh-CN" class="zh">试成稿</span><span lang="en" class="en">Draft</span></a><a href="#cases"><span lang="zh-CN" class="zh">看回放</span><span lang="en" class="en">Replays</span></a><a href="#brief"><span lang="zh-CN" class="zh">写任务</span><span lang="en" class="en">Brief</span></a><a href="#setup"><span lang="zh-CN" class="zh">接入</span><span lang="en" class="en">Use</span></a><a href="#find"><span lang="zh-CN" class="zh">查规则</span><span lang="en" class="en">Rules</span></a></div>
+<div class="switches"><a href="https://github.com/yuxuan6426/no-negative-echo" aria-label="GitHub">GitHub ↗</a>
+<button id="language" data-i18n="switch" aria-label="Switch language / 切换语言">EN</button>
+<button id="theme" data-i18n="theme" aria-label="Switch theme / 切换配色">深色</button></div>
+</nav></header>
+<main id="story">
+<section class="shell nn-start" id="desk">
+ <div class="pitch">
+  <div class="eyebrow"><span lang="zh-CN" class="zh">给 AI 助手的双语工作规则</span><span lang="en" class="en">Bilingual instructions for AI assistants</span></div>
+  <h1><span lang="zh-CN" class="zh">说清做到了什么。</span><span lang="en" class="en">Say what works.</span><br><em><span lang="zh-CN" class="zh">让结果可核对。</span><span lang="en" class="en">Show the evidence.</span></em></h1>
+  <p class="lede"><span lang="zh-CN" class="zh">写产品介绍时，让助手把功能讲成读者能用的好处。做交付时，让它写清测过什么、还缺哪一步。No Negative Echo 把这些要求整理成四组可以直接复用的规则。</span><span lang="en" class="en">Help an assistant turn features into benefits a reader can use. At handoff, report which checks passed and which are still open. No Negative Echo gives you four reusable sets of instructions.</span></p>
+  <div class="actions"><a class="cta primary" href="#brief"><span lang="zh-CN" class="zh">写我的任务说明</span><span lang="en" class="en">Build a task brief</span> ↓</a><a href="#cases"><span lang="zh-CN" class="zh">读两份真实回答</span><span lang="en" class="en">Compare real replies</span> ↘</a></div>
+  <p class="minor"><span lang="zh-CN" class="zh">可直接阅读 · 日常使用只需文本 · MIT</span><span lang="en" class="en">Readable text · No runtime for daily use · MIT</span></p>
+ </div>
+ <article class="proof-sheet">
+   <div class="tagline"><b><span lang="zh-CN" class="zh">试写一份客户介绍</span><span lang="en" class="en">Try a customer introduction</span></b><span>PC-2</span></div>
+   <div class="fact">
+     <h2><span lang="zh-CN" class="zh">每天备份本地目录</span><span lang="en" class="en">Daily backups of local folders</span></h2>
+     <p><span lang="zh-CN" class="zh">勾选产品已支持的功能，看哪些好处可以保留。</span><span lang="en" class="en">Select the features you can confirm. Watch what stays in the draft.</span></p>
+     <label><input type="checkbox" id="blocks" checked> <span lang="zh-CN" class="zh">只保存有变化的数据块</span><span lang="en" class="en">Store only changed blocks</span></label>
+     <label><input type="checkbox" id="restore" checked> <span lang="zh-CN" class="zh">支持按日期恢复</span><span lang="en" class="en">Restore by date</span></label>
+   </div>
+   <div class="quote">
+    <div class="tagline"><span><span lang="zh-CN" class="zh">给客户看的版本</span><span lang="en" class="en">Customer copy</span></span><output id="wordCount"></output></div>
+    <blockquote id="draft" aria-live="polite"></blockquote>
+    <div class="tagline"><button id="copyDraft" class="textlink"><span lang="zh-CN" class="zh">复制成稿</span><span lang="en" class="en">Copy draft</span> ↗</button><a href="?case=public-zh#cases" id="readOrigin"><span lang="zh-CN" class="zh">读中文案例</span><span lang="en" class="en">Original Chinese task</span> ↓</a></div>
+   </div>
+   <p class="minor"><span lang="zh-CN" class="zh">这是本地拼句演示。没有耗时实测，所以文案不写提速比例。</span><span lang="en" class="en">This local example combines prepared phrases. A speed claim would need timing data.</span></p>
+ </article>
+</section>
+
+<section id="cases" class="tint"><div class="shell breath">
+ <div class="end-title"><div><span class="eyebrow">01　/　<span lang="zh-CN" class="zh">回放档案 · 2.0.0</span><span lang="en" class="en">Replay archive · 2.0.0</span></span><h2><span lang="zh-CN" class="zh">同一个要求，读两份回答</span><span lang="en" class="en">One request, two responses</span></h2></div>
+ <p><span lang="zh-CN" class="zh">先读要求，试着找出需要证据的那句话。这里保留 12 个任务的 20 组对照，切换语言时会保留原始回答的语言。</span><span lang="en" class="en">Look for a line that needs evidence. These 12 tasks produced 20 pairs of recorded answers. Original text stays in its source language.</span></p></div>
+ <div class="selector-row">
+   <div><label for="pickRun"><span lang="zh-CN" class="zh">选择任务</span><span lang="en" class="en">Select a task</span></label><select id="pickRun"></select></div>
+   <div id="turnSelect"><label for="runNo"><span lang="zh-CN" class="zh">回放轮次</span><span lang="en" class="en">Repetition</span></label><select id="runNo"></select></div>
+   <button class="textlink" id="copyCase"><span lang="zh-CN" class="zh">复制本轮链接</span><span lang="en" class="en">Copy this pair’s link</span> ↗</button>
+ </div>
+ <div class="case-input"><span id="briefID"></span><div id="caseText"></div></div>
+ <div class="reads">
+   <article><div class="tagline"><h3><span lang="zh-CN" class="zh">上游规则</span><span lang="en" class="en">Upstream rules</span></h3><span>A</span></div><div id="leftAnswer"></div></article>
+   <article><div class="tagline"><h3><span lang="zh-CN" class="zh">本项目规则</span><span lang="en" class="en">Fork rules</span></h3><span>B</span></div><div id="rightAnswer"></div></article>
+ </div>
+ <details class="judge" id="reviewer"><summary><span lang="zh-CN" class="zh">展开核对要点</span><span lang="en" class="en">What should I check?</span></summary><p id="reading"></p><p id="priorFinding"></p><a id="ruleLink"></a></details>
+ <div class="source-row"><p><span lang="zh-CN" class="zh">以上为历史文本回放。代码保留为原始文本。回答是否符合你的需求，还要看你的任务和实际产物。</span><span lang="en" class="en">These are historical text replays. Code is shown as text. Assess suitability against your own tasks and deliverables.</span></p><div><a href="replay-results.json" download="replay-results.json"><span lang="zh-CN" class="zh">取 40 份回答</span><span lang="en" class="en">Get 40 responses</span> ↓</a>　<a href="review.json"><span lang="zh-CN" class="zh">独立复核</span><span lang="en" class="en">Review</span> ↗</a></div></div>
+</div></section>
+
+<section id="brief" class="shell breath">
+ <div class="end-title"><div><span class="eyebrow">02　/　<span lang="zh-CN" class="zh">准备任务</span><span lang="en" class="en">Task builder</span></span><h2><span lang="zh-CN" class="zh">把你的要求交给助手</span><span lang="en" class="en">Brief your assistant</span></h2></div>
+ <p><span lang="zh-CN" class="zh">挑选场景，写下已确认的事实。页面会整理成可以复制的任务说明。内容只在当前页面处理，请先移去私人信息。</span><span lang="en" class="en">Choose a task and add confirmed facts. Copy the resulting brief to your assistant. Edits stay on this page. Remove private information first.</span></p></div>
+ <div class="types" role="group" data-label="任务类型|Task type">
+  <button data-brief="public-copy"><span lang="zh-CN" class="zh">客户介绍</span><span lang="en" class="en">Product copy</span></button><button data-brief="collaboration"><span lang="zh-CN" class="zh">进度交付</span><span lang="en" class="en">Handoff</span></button><button data-brief="expression"><span lang="zh-CN" class="zh">应用纠正</span><span lang="en" class="en">Correction</span></button><button data-brief="engineering"><span lang="zh-CN" class="zh">代码修复</span><span lang="en" class="en">Code repair</span></button>
+ </div>
+ <div class="brief-grid">
+ <div class="nn-editor">
+  <label for="myGoal"><span lang="zh-CN" class="zh">读者与要交的成果</span><span lang="en" class="en">Reader and deliverable</span></label><input id="myGoal" maxlength="230" autocomplete="off" spellcheck="false">
+  <label for="myFacts"><span lang="zh-CN" class="zh">已确认的材料与限制</span><span lang="en" class="en">Facts and constraints</span></label>
+  <textarea id="myFacts" rows="5" maxlength="4200" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off"></textarea>
+  <div class="tagline"><button id="resetBrief" class="textlink"><span lang="zh-CN" class="zh">加载示例</span><span lang="en" class="en">Load example</span></button><button id="recover" class="textlink" hidden><span lang="zh-CN" class="zh">找回编辑</span><span lang="en" class="en">Recover edits</span></button><button class="textlink" id="clearBrief"><span lang="zh-CN" class="zh">清空本项</span><span lang="en" class="en">Clear task</span></button></div>
+ </div>
+ <article class="card-output">
+  <div class="tagline"><b><span lang="zh-CN" class="zh">可以直接复制</span><span lang="en" class="en">Ready to copy</span></b><a id="moduleLink"></a></div>
+  <div id="nnPrompt"></div>
+  <button class="cta primary" id="copyBrief"><span lang="zh-CN" class="zh">复制任务说明</span><span lang="en" class="en">Copy brief</span></button>
+ </article>
+ </div>
+</section>
+
+<section id="setup" class="tint"><div class="shell breath">
+ <div class="end-title"><div><span class="eyebrow">03　/　<span lang="zh-CN" class="zh">使用方式 · 2.1.1</span><span lang="en" class="en">Using 2.1.1</span></span><h2><span lang="zh-CN" class="zh">从一次任务开始</span><span lang="en" class="en">Start with one task</span></h2></div><p><span lang="zh-CN" class="zh">日常只需读取入口和相应模块。需要文件审查、安装或复核历史输出时，再用 Python 3.10 以上版本。</span><span lang="en" class="en">For daily use, read the entry and relevant module. Use Python 3.10+ for the optional scanner, installer or an offline review.</span></p></div>
+ <div class="ways">
+  <article><h3><span lang="zh-CN" class="zh">先读规则</span><span lang="en" class="en">Read the rules</span></h3>
+   <p><span lang="zh-CN" class="zh">从阅读副本中取 SKILL.md 和一个语言模块，连同上方任务说明交给能读文本的助手。先用一份脱敏材料查看实际结果。</span><span lang="en" class="en">Select SKILL.md and one language module from the reading bundle. Give them to a text assistant with your brief. Check the result on sanitized material.</span></p>
+   <a href="llms-full.txt" download="no-negative-echo.txt"><span lang="zh-CN" class="zh">保存离线阅读副本</span><span lang="en" class="en">Save the reading bundle</span> ↓</a>
+  </article>
+  <article><h3><span lang="zh-CN" class="zh">再接入日常环境</span><span lang="en" class="en">Set up a host</span></h3>
+   <p><span lang="zh-CN" class="zh">需要经常使用时，再按宿主选一个目录，核对当前发布清单后安装整个技能包。已有安装时保留备份。换新会话验证入口与实际回答。</span><span lang="en" class="en">For frequent use, pick one host directory, verify the pin and install the entire skill. Preserve any earlier copy. Check loading and output in a fresh session.</span></p>
+   <a id="hostHelp"></a>
+  </article>
+  <article><h3><span lang="zh-CN" class="zh">验收到文件</span><span lang="en" class="en">Check the files</span></h3>
+   <p><span lang="zh-CN" class="zh">旧名称可能留在标题、文件名或目录里。用扫描器查指定字词，逐个检查结果，再由人核对语义和使用效果。</span><span lang="en" class="en">A previous name may remain in a title, file or directory. Scan for explicit terms, check each result and review the meaning and behavior yourself.</span></p>
+   <button class="textlink" data-task="scan"><span lang="zh-CN" class="zh">看扫描命令</span><span lang="en" class="en">Inspect scanner options</span> ↓</button>
+  </article>
+ </div>
+ <details class="judge" id="commands"><summary><span lang="zh-CN" class="zh">在仓库根目录复核 · 本地运行，无需调用模型</span><span lang="en" class="en">Verify at the repository root · No model calls</span></summary>
+  <pre id="nnRun">python -I -B scripts/build_release.py
+python -I -B evals/run_fork_replay.py
+python -I -B evals/run_fork_replay.py --show migration</pre>
+  <button class="textlink" id="copyRun"><span lang="zh-CN" class="zh">复制命令</span><span lang="en" class="en">Copy commands</span></button>
+  <p><span lang="zh-CN" class="zh">完整克隆可加 --check-history 核对两组历史提示。需要重新调用模型时另用 --run，新调用会消耗账号额度。</span><span lang="en" class="en">In a full clone, use --check-history to check the original prompts. Collecting fresh responses with --run uses account quota.</span></p>
+  <p class="minor"><span lang="zh-CN" class="zh">当前来源清单的 SHA-256</span><span lang="en" class="en">Current provenance marker SHA-256</span><br><code id="currentPin"></code></p>
+ </details>
+</div></section>
+
+<section id="find" class="lab shell">
+<div class="end-title">
+<div><span class="eyebrow"><span lang="zh-CN" class="zh">带走这个例子</span><span lang="en" class="en">Take it with you</span></span>
+<h2 id="heading"></h2></div><p id="introSearch"></p>
+</div>
+<div class="workspace">
+ <div class="sources">
+  <div class="line"><label for="lookup"><span lang="zh-CN" class="zh">查找任务</span><span lang="en" class="en">Find a task</span></label><output id="hits" aria-live="polite"></output></div>
+  <input id="lookup" type="search" autocomplete="off" spellcheck="false">
+  <div id="items"></div>
+ </div>
+ <div class="details">
+  <div id="selection" aria-live="polite"></div>
+  <div class="methods" id="methods"></div>
+  <p id="note"></p>
+  <div class="actions"><a id="visit"></a><button class="cta primary" id="prompt-copy"><span lang="zh-CN" class="zh">复制给 AI 助手</span><span lang="en" class="en">Copy for an assistant</span></button></div>
+  <details id="instructions"><summary><span lang="zh-CN" class="zh">查看提示词和本地命令</span><span lang="en" class="en">See the prompt and local command</span></summary>
+    <p id="prompt"></p>
+    <div class="line"><strong id="runtime"></strong><button id="copy"><span lang="zh-CN" class="zh">复制命令</span><span lang="en" class="en">Copy command</span></button></div>
+    <code id="example"></code>
+  </details>
+  <span id="confirmation" role="status"></span>
+ </div>
+</div>
+</section>
+<section class="references shell" id="use">
+  <div><h3 id="source-title"></h3><p id="source"></p><p id="limits"></p></div>
+  <div><h3><span lang="zh-CN" class="zh">继续使用</span><span lang="en" class="en">Explore further</span></h3><a id="docs"></a><a id="maintain"></a>
+  <details><summary><span lang="zh-CN" class="zh">机器可读文件</span><span lang="en" class="en">Machine-readable files</span></summary><div id="assets"></div></details></div>
+</section>
+</main>
+<footer class="shell"><span id="rights"></span><a href="#top"><span lang="zh-CN" class="zh">回到顶部</span><span lang="en" class="en">Back to top</span> ↑</a></footer>
+<div id="notice" role="status" hidden></div>
+<noscript><p>互动示例需要 JavaScript。<a href="https://github.com/yuxuan6426/no-negative-echo">README</a></p></noscript>
+</body></html>
