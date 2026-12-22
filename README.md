@@ -1,10 +1,37 @@
 # No Negative Echo
 
-**让 agent 围绕当前目标，完成清楚、一致、可验证的交付。**
+[English](README_EN.md) · [产品与用法](https://yuxuan6426.github.io/no-negative-echo/) · [检索与复用](docs/agent.md) · [Agent](AGENTS.md)
 
-No Negative Echo 是一套可跨 agent harness 使用的双语技能，提供自然表达、持续协作、对外成稿和根因修复四组规则。它把用户已确认的需求、当前实现和验收证据作为共同依据，帮助回答、代码、文档与提交说明表达同一套设计。
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/reuse/cover-zh-dark.svg">
+  <img src="docs/reuse/cover-zh-light.svg" width="100%" alt="四组双语 Agent 规则 · EX · CO · PC · EN  /  v2.1.1">
+</picture>
 
-**版本 2.1.1** · [English](README_EN.md) · [安装](INSTALL.md) · [使用说明](docs/zh-CN/usage.md) · [Agent 阅读入口](llms.txt)
+## 把确认的事实写进交付结果
+
+用四组双语规则指导助手回答问题、写客户文案、汇报进度和修复代码。拿一份真实任务作输入，核对正文、文件名和验收结果是否一致。
+
+**先看一次交付**　[改动产品事实](https://yuxuan6426.github.io/no-negative-echo/#desk)，观察成稿怎样变化。再到[双组回放](https://yuxuan6426.github.io/no-negative-echo/?case=migration#cases)检查迁移说明。对照原始要求，找出哪一份说明擅自指定了路径替换方式。
+
+**版本 2.1.1** · [安装](INSTALL.md) · [使用说明](docs/zh-CN/usage.md) · [Agent 阅读入口](llms.txt)
+
+<details><summary>展开离线命令和迁移复核提示词</summary>
+
+> 使用 https://github.com/yuxuan6426/no-negative-echo 的本地副本。先读 AGENTS.md，保留已有改动。在仓库根目录运行 `python tools/reuse.py show migration`。打开 migration 的两份原回答。指出哪一句假定了未提供的路径格式，再写一段保留一个版本兼容期的迁移说明。附上命令、源文件和行号，标明未核实项。离线阅读和核验即可。保留原始记录，安装或使用模型额度前确认授权范围。
+
+本地检索仅需 Python 3.10+，无需联网。
+
+```sh
+python tools/reuse.py list
+python tools/reuse.py show migration
+python -I -B evals/run_fork_replay.py --show migration
+```
+
+要求更新路径和验证调用，保留一个版本的别名支持。具体映射需另查接口文档。 [查看源文件](https://github.com/yuxuan6426/no-negative-echo/blob/main/no-negative-echo/references/zh-CN/public-copy.md#L15)
+
+[agent.json](agent.json) · [llms.txt](llms.txt) · [llms-full.txt](llms-full.txt) · [任务与验证](docs/agent.md)
+
+</details>
 
 通过标准 `SKILL.md` 入口与按需模块复用同一套规则；提供 Codex、Claude Code、Cursor、Gemini CLI、Copilot CLI 和 OpenCode 的接入路径。完整运行包可本地保存，日常指令只需宿主读取文本。各宿主的接入方法与验证状态见[兼容说明](docs/zh-CN/harnesses.md)。
 
@@ -79,7 +106,7 @@ No Negative Echo 是一套可跨 agent harness 使用的双语技能，提供自
 ```bash
 git clone https://github.com/yuxuan6426/no-negative-echo.git
 cd no-negative-echo
-python -I -B scripts/install_skill.py --expected-provenance-sha256 010e1ef68ce32ec90f073c4eface61bc7a6b2c9f00b0d8d3c6d33a86950bc1a7 --agent codex
+python -I -B scripts/install_skill.py --expected-provenance-sha256 6ca96cff73e7784670b8282b7744c4ad79b852cfdb7bf64fdf064b8b70ccb58f --agent codex
 ```
 
 安装器校验来源清单和文件内容，将完整技能放入所选目录。其他预设为 `claude`、`cursor`、`gemini` 和 `copilot`，将命令中的 `codex` 替换为对应值即可。已有共享安装时先按[兼容说明](docs/zh-CN/harnesses.md)确认生效位置。安装或更新后按宿主方式重新加载，再完成一个[使用样例](docs/zh-CN/usage.md)。
@@ -115,7 +142,7 @@ python scripts/build_release.py
 python -I -m unittest discover -s tests -p 'test_*.py'
 ```
 
-`python evals/run_fork_replay.py` 可重新执行 40 次 Codex CLI 文本回放，使用当前账号额度，中间记录保存到仓库外的工作目录。
+默认运行 `python -I -B evals/run_fork_replay.py` 离线核对保存的输出。完整克隆中加 `--check-history` 可重建原始提示。加 `--show state-fix` 可看三组原始代码文本。重新调用模型需另选外部目录，详见[回放和证据](VALIDATION.md#offline-replay)。
 
 ## 项目来源
 

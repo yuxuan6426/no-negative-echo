@@ -27,6 +27,12 @@ def json_text(value):
     return json.dumps(value, ensure_ascii=False, indent=2) + "\n"
 
 
+def marker_sort_key(path):
+    """Freeze 2.1.1's serialized order on every OS, without host Path comparisons."""
+    key = path.as_posix()
+    return key.casefold(), key
+
+
 def generated_files(root=ROOT):
     """Compute outputs without writing or accessing the network."""
     skill = root / "no-negative-echo"
@@ -39,7 +45,9 @@ def generated_files(root=ROOT):
     result["no-negative-echo/delivery.json"] = json_text(delivery)
     marker = json.loads((skill / installer.PROVENANCE_FILE).read_text(encoding="utf-8"))
     marker["files"] = {}
-    for relative in sorted(installer.RUNTIME_FILES - {installer.PROVENANCE_FILE}):
+    for relative in sorted(
+        installer.RUNTIME_FILES - {installer.PROVENANCE_FILE}, key=marker_sort_key
+    ):
         key = "no-negative-echo/" + relative.as_posix()
         data = result[key].encode("utf-8") if key in result else (root / key).read_bytes()
         marker["files"][relative.as_posix()] = hashlib.sha256(data).hexdigest()

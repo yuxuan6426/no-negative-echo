@@ -148,6 +148,12 @@ def make_previous_provenance_runtime(root: Path) -> Path:
     return target
 
 
+def isolated_environment(**values):
+    # patch.dict clears and restores the real process environment. On Windows
+    # that can drop empty Git config values used by subsequent subprocesses.
+    return mock.patch.object(os, "environ", values)
+
+
 class HardenedInstallerTests(unittest.TestCase):
     def setUp(self) -> None:
         self._real_cli_lock_path = installer_module._cli_lock_path
@@ -335,7 +341,7 @@ class HardenedInstallerTests(unittest.TestCase):
             }
             with (
                 mock.patch.object(Path, "home", return_value=home),
-                mock.patch.dict(os.environ, {}, clear=True),
+                isolated_environment(),
             ):
                 for agent, directory in expected.items():
                     with self.subTest(agent=agent):
@@ -354,9 +360,7 @@ class HardenedInstallerTests(unittest.TestCase):
             codex_home = root / "custom-codex"
             with (
                 mock.patch.object(Path, "home", return_value=home),
-                mock.patch.dict(
-                    os.environ, {"CODEX_HOME": str(codex_home)}, clear=True
-                ),
+                isolated_environment(CODEX_HOME=str(codex_home)),
             ):
                 self.assertEqual(
                     installer_module.default_skills_dir(),
@@ -399,7 +403,7 @@ class HardenedInstallerTests(unittest.TestCase):
                 with (
                     self.subTest(agent=agent),
                     mock.patch.object(Path, "home", return_value=home),
-                    mock.patch.dict(os.environ, {}, clear=True),
+                    isolated_environment(),
                     mock.patch.object(sys, "argv", arguments),
                     mock.patch("builtins.print"),
                 ):
@@ -418,7 +422,7 @@ class HardenedInstallerTests(unittest.TestCase):
 
             with (
                 mock.patch.object(Path, "home", return_value=home),
-                mock.patch.dict(os.environ, {}, clear=True),
+                isolated_environment(),
                 mock.patch.object(sys, "argv", arguments),
                 mock.patch("builtins.print") as print_mock,
             ):
@@ -445,7 +449,7 @@ class HardenedInstallerTests(unittest.TestCase):
 
             with (
                 mock.patch.object(Path, "home", return_value=home),
-                mock.patch.dict(os.environ, {}, clear=True),
+                isolated_environment(),
                 mock.patch.object(sys, "argv", arguments),
                 mock.patch("builtins.print") as print_mock,
             ):
@@ -473,7 +477,7 @@ class HardenedInstallerTests(unittest.TestCase):
 
             with (
                 mock.patch.object(Path, "home", return_value=home),
-                mock.patch.dict(os.environ, {}, clear=True),
+                isolated_environment(),
                 mock.patch.object(sys, "argv", arguments),
                 mock.patch("builtins.print"),
             ):
@@ -502,7 +506,7 @@ class HardenedInstallerTests(unittest.TestCase):
 
                 with (
                     mock.patch.object(Path, "home", return_value=home),
-                    mock.patch.dict(os.environ, {}, clear=True),
+                    isolated_environment(),
                     mock.patch.object(sys, "argv", arguments),
                     mock.patch("builtins.print") as print_mock,
                 ):
@@ -538,7 +542,7 @@ class HardenedInstallerTests(unittest.TestCase):
 
             with (
                 mock.patch.object(Path, "home", return_value=home),
-                mock.patch.dict(os.environ, {}, clear=True),
+                isolated_environment(),
                 mock.patch.object(sys, "argv", arguments),
                 mock.patch("builtins.print") as print_mock,
             ):
@@ -573,7 +577,7 @@ class HardenedInstallerTests(unittest.TestCase):
 
                 with (
                     mock.patch.object(Path, "home", return_value=home),
-                    mock.patch.dict(os.environ, {}, clear=True),
+                    isolated_environment(),
                     mock.patch.object(sys, "argv", arguments),
                     mock.patch("builtins.print") as print_mock,
                 ):
@@ -615,7 +619,7 @@ class HardenedInstallerTests(unittest.TestCase):
 
                 with (
                     mock.patch.object(Path, "home", return_value=home),
-                    mock.patch.dict(os.environ, {}, clear=True),
+                    isolated_environment(),
                     mock.patch.object(sys, "argv", arguments),
                     mock.patch("builtins.print") as print_mock,
                 ):
@@ -651,9 +655,7 @@ class HardenedInstallerTests(unittest.TestCase):
 
             with (
                 mock.patch.object(Path, "home", return_value=home),
-                mock.patch.dict(
-                    os.environ, {"CODEX_HOME": str(codex_home)}, clear=True
-                ),
+                isolated_environment(CODEX_HOME=str(codex_home)),
                 mock.patch.object(sys, "argv", arguments),
                 mock.patch("builtins.print"),
             ):
@@ -686,7 +688,7 @@ class HardenedInstallerTests(unittest.TestCase):
 
                     with (
                         mock.patch.object(Path, "home", return_value=home),
-                        mock.patch.dict(os.environ, {}, clear=True),
+                        isolated_environment(),
                         mock.patch.object(sys, "argv", arguments),
                         mock.patch("builtins.print"),
                     ):
@@ -720,7 +722,7 @@ class HardenedInstallerTests(unittest.TestCase):
 
             with (
                 mock.patch.object(Path, "home", return_value=home),
-                mock.patch.dict(os.environ, {}, clear=True),
+                isolated_environment(),
                 mock.patch.object(sys, "argv", arguments),
                 mock.patch.object(
                     installer_module, "_lstat", side_effect=inaccessible_shared
@@ -750,7 +752,7 @@ class HardenedInstallerTests(unittest.TestCase):
 
             with (
                 mock.patch.object(Path, "home", return_value=home),
-                mock.patch.dict(os.environ, {}, clear=True),
+                isolated_environment(),
                 mock.patch.object(sys, "argv", arguments),
                 mock.patch("builtins.print"),
             ):
@@ -780,7 +782,7 @@ class HardenedInstallerTests(unittest.TestCase):
 
             with (
                 mock.patch.object(Path, "home", return_value=home),
-                mock.patch.dict(os.environ, {}, clear=True),
+                isolated_environment(),
                 mock.patch.object(sys, "argv", arguments),
                 mock.patch("builtins.print"),
             ):
@@ -818,7 +820,7 @@ class HardenedInstallerTests(unittest.TestCase):
 
                 with (
                     mock.patch.object(Path, "home", return_value=home),
-                    mock.patch.dict(os.environ, {}, clear=True),
+                    isolated_environment(),
                     mock.patch.object(sys, "argv", arguments),
                     mock.patch("builtins.print"),
                 ):
@@ -846,7 +848,7 @@ class HardenedInstallerTests(unittest.TestCase):
 
                 with (
                     mock.patch.object(Path, "home", return_value=home),
-                    mock.patch.dict(os.environ, {}, clear=True),
+                    isolated_environment(),
                     mock.patch.object(sys, "argv", arguments),
                     mock.patch("builtins.print"),
                 ):
@@ -875,7 +877,7 @@ class HardenedInstallerTests(unittest.TestCase):
 
             with (
                 mock.patch.object(Path, "home", return_value=home),
-                mock.patch.dict(os.environ, {}, clear=True),
+                isolated_environment(),
                 mock.patch.object(sys, "argv", arguments),
                 mock.patch("builtins.print"),
             ):
@@ -1156,9 +1158,9 @@ class HardenedInstallerTests(unittest.TestCase):
 
     def test_coordination_lock_path_does_not_follow_tmpdir(self) -> None:
         with TemporaryDirectory() as first, TemporaryDirectory() as second:
-            with mock.patch.dict(os.environ, {"TMPDIR": first}, clear=False):
+            with mock.patch.object(os, "environ", dict(os.environ, TMPDIR=first)):
                 first_path = self._real_cli_lock_path()
-            with mock.patch.dict(os.environ, {"TMPDIR": second}, clear=False):
+            with mock.patch.object(os, "environ", dict(os.environ, TMPDIR=second)):
                 second_path = self._real_cli_lock_path()
 
             self.assertEqual(first_path, second_path)

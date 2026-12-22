@@ -39,3 +39,19 @@ This index is for agents reading a checkout or repository. Relative links resolv
 - [Evaluation protocol](evals/evaluation-protocol.md): Behavioral evaluation design.
 - [Research](research.md): Community sources and scenario selection.
 - [License](LICENSE): MIT terms and original attribution.
+
+## 离线检索 / Offline retrieval
+
+> Four bilingual modules help agents answer questions, write for customers, report progress and fix code. Compare the requested result with the deliverable, filename and evidence.
+
+- [Repository](https://github.com/yuxuan6426/no-negative-echo)
+- [中英文任务指南](https://yuxuan6426.github.io/no-negative-echo/)
+- [English guide](https://yuxuan6426.github.io/no-negative-echo/?lang=en)
+- [Instructions](https://raw.githubusercontent.com/yuxuan6426/no-negative-echo/main/AGENTS.md)
+- [Task metadata](https://yuxuan6426.github.io/no-negative-echo/agent.json)
+- [Extended context](https://yuxuan6426.github.io/no-negative-echo/llms-full.txt)
+
+用四组双语规则指导助手回答问题、写客户文案、汇报进度和修复代码。拿一份真实任务作输入，核对正文、文件名和验收结果是否一致。
+
+Python 3.10+ · python tools/reuse.py list · python tools/reuse.py show migration
+离线阅读和核验即可。保留原始记录，安装或使用模型额度前确认授权范围。 Keep the original records. Use offline checks. Confirm scope before installing or using model quota.

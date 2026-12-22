@@ -1,5 +1,11 @@
 # Changelog / 版本记录
 
+## Repository maintenance / 仓库维护
+
+- 统一发布清单顺序，校正当前安装命令与来源固定值。保留历史验证记录。运行目录 18 个文件与原提交相同。
+- The release builder preserves the order in the published marker on every platform. Installer pins match the checkout. The 18 runtime files retain their 2.1.1 contents.
+- 回放命令默认离线复核。新调用使用独立目录。The default replay command checks saved output offline. New model runs require a separate output location. See [validation](VALIDATION.md#offline-replay).
+
 ## 2.1.1 — 2026-10-29
 
 - 开场规则前置到核心入口；必要技能告知与具体任务动作合并，过程消息提供实际任务信息。Entry-level opening guidance combines required skill notices with concrete task information.

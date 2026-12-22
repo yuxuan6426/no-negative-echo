@@ -1,0 +1,17 @@
+{
+  "repository": "yuxuan6426/no-negative-echo",
+  "homepage": "https://yuxuan6426.github.io/no-negative-echo/",
+  "description": "面向 agent harness 的双语技能：自然表达、持续协作、对外成稿与根因修复。Portable agent instructions with integration and maintenance guides.",
+  "topics": [
+    "agent-skills",
+    "bilingual",
+    "codex",
+    "developer-workflow",
+    "technical-writing",
+    "ai-agents",
+    "prompt-engineering",
+    "documentation",
+    "agent-evaluation",
+    "developer-tools"
+  ]
+}

@@ -1,5 +1,27 @@
 # 验证记录 / Validation
 
+## Offline replay
+
+### 离线复核与版本范围
+
+- 使用 Python 3.10+。从仓库根目录运行以下命令，前两条可在浅克隆中使用。第三条需要完整 Git 历史。核对过程中无需启动 Codex、安装技能或访问网络。
+- 2.0.0 评测包含 12 个合成任务、20 组配对、40 份回答。按输入编号、重复序号和条件核对结构、完整性与输出摘要。历史核验从当前仓库可访问的 c29bbd0 和 c3d6ca0 读取文本，重建的 40 条输入与原始记录的摘要逐一相符。
+- 运行包仍是 2.1.1。原安装记录中的清单摘要为 010e1ef6…，当前 Git 文件的清单摘要为 6ca96cff…。安装命令、安装器与当前清单对齐。保留原始记录。两个版本的回放不能合并为新实测。
+
+```sh
+python -I -B evals/run_fork_replay.py
+python -I -B evals/run_fork_replay.py --show migration
+python -I -B evals/run_fork_replay.py --check-history
+```
+
+The offline reader checks 40 recorded outputs from 20 pairs on 12 synthetic tasks at 2.0.0. With full history the last command reproduces all 40 prompt digests from c29bbd0 and c3d6ca0. This checks consistency with the archive. For assessment read [the independent review](evals/independent-review.json). The 2.1.1 installer now uses the marker in this checkout. Its digest differs from the earlier installation record, preserved below.
+
+### New model runs / 重新调用模型
+
+仅在愿意消耗账号额度并已检查发送材料时，显式使用 `--run 新目录`。目录应位于仓库外，父目录已存在。加 `--case migration` 只运行这一组两次调用。省略 `--case` 时全部运行，共 40 次。生成的提示、日志和模型输出留在本地，分享前单独审阅。
+
+To collect fresh responses, explicitly use `--run NEW_DIRECTORY` with a new location outside the checkout. Its parent must exist. This sends skill text and synthetic prompts to the configured Codex service and uses account quota. Add `--case migration` for two calls or omit the filter for 40. Current instructions are compared with the upstream snapshot. Keep raw prompts and logs private. Review the new report independently. Baseline records remain unchanged.
+
 ## 2.1.1 — opening, English copy and migration / 开场、英文与迁移
 
 2026-10-29，Windows x64，Python 3.12.14，Codex CLI 0.165.0-alpha.1.2，默认模型 gpt-6-astra。
