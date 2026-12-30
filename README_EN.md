@@ -147,4 +147,4 @@ python -I -m unittest discover -s tests -p 'test_*.py'
 
 ## Project origins
 
-Maintained by [yuxuan6426](https://github.com/yuxuan6426), this fork is based on [LB623/no-negative-echo](https://github.com/LB623/no-negative-echo), commit `eba9f1d2`, with original attribution retained under the [MIT License](LICENSE).
+Maintained by [yuxuan6426](https://github.com/yuxuan6426), this fork is based on [LB623/no-negative-echo](https://github.com/LB623/no-negative-echo), commit `eba9f1d2`, with original attribution retained under the [MIT License](LICENSE). This skill is also featured as the reversible-evolution reference cell in **[ShengSheng · Eve of RSI (ASC 2.0)](https://github.com/yuxuan6426/eve-of-rsi)** ([`workspace-showcase`](https://github.com/yuxuan6426/eve-of-rsi/tree/workspace-showcase/showcase-suites/no-negative-echo)).

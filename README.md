@@ -146,4 +146,4 @@ python -I -m unittest discover -s tests -p 'test_*.py'
 
 ## 项目来源
 
-本 fork 由 [yuxuan6426](https://github.com/yuxuan6426) 维护，基于 [LB623/no-negative-echo](https://github.com/LB623/no-negative-echo) 的提交 `eba9f1d2`，保留原作者署名，采用 [MIT License](LICENSE)。
+本 fork 由 [yuxuan6426](https://github.com/yuxuan6426) 维护，基于 [LB623/no-negative-echo](https://github.com/LB623/no-negative-echo) 的提交 `eba9f1d2`，保留原作者署名，采用 [MIT License](LICENSE)。本技能同时作为 **[生生 · Eve of RSI (ASC 2.0)](https://github.com/yuxuan6426/eve-of-rsi)** 的可逆规则演化示范细胞收录于 [`workspace-showcase`](https://github.com/yuxuan6426/eve-of-rsi/tree/workspace-showcase/showcase-suites/no-negative-echo)。
